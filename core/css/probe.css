@@ -50,9 +50,3 @@
 .probe-line.stack input.answer { width: 100%; max-width: 560px; }
 .probe-line.stack .question { font-size: 1rem; margin: 0 0 4px; }
 
-.about { margin: 2rem 0 1rem; padding: 1rem 1.1rem; border: 1px solid var(--line, #d9dce6); border-radius: 12px; font-size: .88rem; color: var(--muted); }
-.about h2 { font-size: 1rem; margin: 0 0 .4rem; color: inherit; }
-.about p { margin: .35rem 0; }
-
-.dir-switch { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 6px 0 12px; }
-
