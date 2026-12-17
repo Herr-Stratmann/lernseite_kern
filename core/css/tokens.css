@@ -1,0 +1,18 @@
+:root {
+  --maxw: 860px;
+  --nav-h: 76px;
+  --platform: #F4F6F9;
+  --surface: #FFFFFF;
+  --ink: #16213E;
+  --muted: #5B6478;
+  --rail: #D5DAE3;
+  --signal: #FFC72C;
+  --H: #C8236A; --V: #1F5FBF; --G: #C46200; --T: #14905A;
+  /* Text in Linienfarbe: dunklere Töne für mind. 4,5:1 auf Weiß und Bahnsteig */
+  --G-ink: #A65300; --T-ink: #0E6B42;
+  --ok: #0E6B42; --ok-bg: #E8F6EE;
+  --bad: #B42318; --bad-bg: #FDECEA;
+  --hint: #8A5A00; --hint-bg: #FFF6DB;
+  --sign: 'Barlow Condensed', 'Arial Narrow', sans-serif-condensed, sans-serif;
+  --text: 'Ziffern', 'Atkinson Hyperlegible', system-ui, sans-serif;
+}

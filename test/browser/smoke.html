@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kern: Design-Smoketest</title>
+<link rel="stylesheet" href="../../core/css/fonts.css"><link rel="stylesheet" href="../../core/css/tokens.css"><link rel="stylesheet" href="../../core/css/base.css">
+<link rel="stylesheet" href="../../core/css/components.css"><link rel="stylesheet" href="../../core/css/probe.css"><link rel="stylesheet" href="../../core/css/update.css">
+</head><body>
+<main id="app" tabindex="-1"></main><div id="toasts" class="toasts"></div>
+<script type="module">
+import { h, task, fill } from '../../core/js/ui.js';
+import { quizHead, actionBar, enterFocus, nextButton } from '../../core/js/quiz.js';
+import { initLines, lineBadge, metroLine, legend } from '../../core/js/lines.js';
+import { startUpdateCheck } from '../../core/js/update.js';
+initLines();
+const app = document.getElementById('app');
+enterFocus();
+const bar = actionBar();
+bar.set(h('button', { class: 'btn primary', id: 'check' }, 'Prüfen'), h('button', { class: 'btn', id: 'idk' }, 'Weiß ich nicht'));
+app.append(
+  quizHead({ back: '#/', line: 'G', title: 'Estar · Paso 1 Entender', counter: 'Aufgabe 2 von 8', results: ['ok', 'bad', null, null], current: 2, xp: 10 }),
+  h('section', { class: 'panel quiz' }, task('Elige la respuesta correcta.', 'Wähle die richtige Antwort.'),
+    h('p', { class: 'question' }, 'Mi casa ', h('span', { class: 'blank' }, '___'), ' cerca del centro.'),
+    h('div', { class: 'options' }, ['está', 'es', 'hay', 'están'].map((o) => h('button', { class: 'opt' }, o)))),
+  metroLine('V', [{ label: 'Texto A', sub: 'Stadt', level: 2, href: '#/x', can: 'a' }]), legend(),
+  bar.el);
+window.__ok = true;
+</script></body></html>

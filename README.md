@@ -6,7 +6,7 @@ Gemeinsamer technischer Kern für statische Lernseiten (Antwortprüfung, Fortsch
 
 ## Stand
 
-Erledigt: Schritte 1 und 2 (Struktur, reine Funktionen), 3 (Werkzeuge) und 4 (Store mit Schemaversion, Fehlerspeicher, Empfehlungen, Jetzt üben).
+Erledigt: Schritte 1 und 2 (Struktur, reine Funktionen), 3 (Werkzeuge) und 4 (Store mit Schemaversion, Fehlerspeicher, Empfehlungen, Jetzt üben) und 5 (CSS in Dateien aufgeteilt, Fokus-Modus, DOM-Hilfen; Design unverändert wie EF).
 
 | Modul | Aufgabe |
 | --- | --- |
@@ -16,6 +16,8 @@ Erledigt: Schritte 1 und 2 (Struktur, reine Funktionen), 3 (Werkzeuge) und 4 (St
 | `core/js/vocab.js` | Vokabelliste mit stabilen IDs, Migration alter IDs |
 | `core/tools/pruefen.mjs` | Prüfskript (nutzt dieselben Module wie die Seiten) |
 | `core/js/store.js`, `errors.js`, `reco.js`, `jetzt.js` | Lernstand mit Schemaversion und Migration, Fehlerspeicher, Empfehlungen, Jetzt-üben-Plan (Speicher und Daten werden übergeben) |
+| `core/css/*`, `core/fonts/` | Design der EF-Seite, auf Dateien verteilt (`docs/DESIGN.md`) |
+| `core/js/ui.js`, `quiz.js`, `lines.js` | DOM-Helfer, Fokus-Modus (Kopf, Aktionsleiste), Linien aus der Konfiguration |
 | `core/js/update.js`, `version.js` | Update-Banner („Dein Lernstand bleibt erhalten“), Versionszeile |
 | `core/tools/stamp.py` | Versionsstempel: Hash, `version.json`, Import-Map mit `?v=`, Version X.Y.Z |
 | `core/tools/sync-core.mjs` | Kern-Version in eine Seite kopieren (`--tag`, `--from`, `--check`) |
@@ -27,6 +29,7 @@ Erledigt: Schritte 1 und 2 (Struktur, reine Funktionen), 3 (Werkzeuge) und 4 (St
 ```
 npm test            # Einheitentests (node:test)
 npm run pruefen     # Prüfskript mit den EF-Daten als Fixture (test/fixtures/ef)
+npm run browser     # Rauchtest im Browser (Playwright): Design, Aktionsleiste, Tippflächen
 ```
 
 Beides braucht nur Node ≥ 18. Exit-Code 1 bei Fehlern.

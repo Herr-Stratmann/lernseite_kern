@@ -32,14 +32,14 @@ Stand 17.12.2026, Schritte 1 und 2 (Struktur, reine Funktionen). Ausführliche B
 
 ## Prüfen (vor jedem „fertig“)
 
-1. `npm test` (Einheitentests) und `npm run pruefen` (Prüfskript mit den EF-Daten als Fixture; nach der ersten kompletten Prüfung nur den betroffenen Bereich: `node core/tools/pruefen.mjs test/fixtures/ef/adapter.mjs vokabeln|uebungen|saetze|zahlen|logik`). Exit-Code 1 = Fehler. Bereiche `hoeren | probe | schreiben` kommen mit den Ansichten (Schritt 6).
+1. `npm test` (Einheitentests) und `npm run pruefen` (Prüfskript mit den EF-Daten als Fixture; nach der ersten kompletten Prüfung nur den betroffenen Bereich: `node core/tools/pruefen.mjs test/fixtures/ef/adapter.mjs vokabeln|uebungen|saetze|zahlen|logik`). Exit-Code 1 = Fehler. Bei Änderungen an CSS oder DOM-Modulen zusätzlich `npm run browser`. Bereiche `hoeren | probe | schreiben` kommen mit den Ansichten (Schritt 6).
 2. Im Browser aus **Schülersicht** und mit Fehleingaben prüfen, **inklusive iPad** (Bildschirmtastatur offen, Tippflächen ≥ 44 px, kein Hover, Safe Areas). Konsole ohne Fehler.
 3. Einmal komplett, danach nur Geändertes. Läufe, die nach der letzten Änderung schon grün waren, nicht wiederholen.
 4. Alten Spielstand laden, Sicherungslink in einem zweiten Browser öffnen.
 
 ## Design
 
-Tokens (Farben, Linien, Schriften) in `core/css/tokens.css`, Komponenten getrennt. Verbindlich: Fokus-Modus mit fester Aktionsleiste unten rechts, deutliche Arbeitsanweisungen (Spanisch/Fremdsprache fett, Deutsch darunter in Tintenfarbe), Kontrast ≥ 4,5 : 1, Tippflächen ≥ 44 px, `:hover` nur unter `(hover: hover) and (pointer: fine)`, Barlow-Ziffern im Fließtext. Die Leitmetapher gehört der Seite („Red de metro“ bei EF). Neue Designs mit dem Skill `frontend-design` entwickeln.
+**Das Design bleibt wie in EF, für alle Seiten (Florian, 17.12.2026); nichts umgestalten.** Tokens (Farben, Linien, Schriften) in `core/css/tokens.css`, Komponenten getrennt (`docs/DESIGN.md`). Verbindlich: Fokus-Modus mit fester Aktionsleiste unten rechts, deutliche Arbeitsanweisungen (Spanisch/Fremdsprache fett, Deutsch darunter in Tintenfarbe), Kontrast ≥ 4,5 : 1, Tippflächen ≥ 44 px, `:hover` nur unter `(hover: hover) and (pointer: fine)`, Barlow-Ziffern im Fließtext. Die Leitmetapher gehört der Seite („Red de metro“ bei EF). Neue Designs mit dem Skill `frontend-design` entwickeln.
 
 ## Arbeitsweise mit Florian
 

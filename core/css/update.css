@@ -1,0 +1,8 @@
+/* Hinweis auf neue Version (js/update.js) */
+.update-bar { position: fixed; left: 8px; right: 8px; z-index: 50; bottom: calc(var(--nav-h) + 8px + env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 12px 10px 16px; background: var(--ink); color: #fff; border-radius: 10px; box-shadow: 0 6px 20px rgba(22,33,62,.3); max-width: 640px; margin: 0 auto; }
+.update-bar span { flex: 1 1 200px; font-size: .95rem; }
+.update-bar .btn.primary { background: var(--signal); color: var(--ink); border-color: var(--signal); }
+.update-x { min-width: 44px; min-height: 44px; border: 0; background: transparent; color: #fff; font-size: 1.5rem; cursor: pointer; }
+body.typing .update-bar, body.focus .update-bar { bottom: 8px; }
+.ver { color: var(--muted, #5b6478); font-size: .9rem; }
+

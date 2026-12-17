@@ -1,0 +1,13 @@
+/* ¡A practicar! – Leitidee „Red de metro“, siehe DESIGN.md */
+@font-face { font-family: 'Barlow Condensed'; font-weight: 600; font-display: swap; src: url(../fonts/barlow-condensed-latin-600-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Barlow Condensed'; font-weight: 700; font-display: swap; src: url(../fonts/barlow-condensed-latin-700-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Atkinson Hyperlegible'; font-weight: 400; font-display: swap; src: url(../fonts/atkinson-hyperlegible-latin-400-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Atkinson Hyperlegible'; font-weight: 400; font-style: italic; font-display: swap; src: url(../fonts/atkinson-hyperlegible-latin-400-italic.woff2) format('woff2'); }
+@font-face { font-family: 'Atkinson Hyperlegible'; font-weight: 700; font-display: swap; src: url(../fonts/atkinson-hyperlegible-latin-700-normal.woff2) format('woff2'); }
+
+/* Ziffern aus Barlow (Medium/Bold, nur 0–9): Atkinson Hyperlegible hat eine Null mit Schrägstrich,
+   die in „100/100“ wie 9 oder θ gelesen wurde (Browsertest). Gleiche Schriftfamilie wie die Überschriften. */
+@font-face { font-family: 'Ziffern'; font-weight: 400; font-display: swap; size-adjust: 105%; unicode-range: U+0030-0039; src: url(../fonts/barlow-digits-500-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Ziffern'; font-weight: 400; font-style: italic; font-display: swap; size-adjust: 105%; unicode-range: U+0030-0039; src: url(../fonts/barlow-digits-500-italic.woff2) format('woff2'); }
+@font-face { font-family: 'Ziffern'; font-weight: 700; font-display: swap; size-adjust: 105%; unicode-range: U+0030-0039; src: url(../fonts/barlow-digits-700-normal.woff2) format('woff2'); }
+
