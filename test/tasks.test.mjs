@@ -41,3 +41,10 @@ test('kasten: „no“ davor erlaubt', () => {
   assert.equal(kastenExpected(it, 0, 0), 'voy a la playa');
   assert.ok(evaluate(it, { rows: [{ subj: 0, dest: 0, text: 'no voy a la playa' }] }, env).ok);
 });
+
+test('fix: bei reiner Akzentaufgabe zählt nur der exakte Akzent', () => {
+  const it = { t: 'fix', q: 'Tu hablabas mucho.', a: ['Tú hablabas mucho.'] };
+  assert.equal(evaluate(it, { text: 'Tú hablabas mucho.' }, env).ok, true);
+  assert.equal(evaluate(it, { text: 'Tù hablabas mucho.' }, env).ok, false);
+  assert.equal(evaluate(it, { text: 'Tu hablabas mucho.' }, env).ok, false);
+});

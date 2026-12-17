@@ -93,7 +93,7 @@ if (on('uebungen')) {
       if (it.a.length === 1 && it.w.split('/').length >= 4) warn('mehrdeutig', `forma: nur eine akzeptierte Wortstellung bei ${it.w.split('/').length} Bausteinen: ${w}: ${it.w} → ${it.a[0]}`);
     }
     if (it.t === 'fix') for (const a of it.a) {
-      if (loose(a) === loose(it.q)) warn('uebungen', `fix: Lösung unterscheidet sich nur im Akzent: ${w}`);
+      if (loose(a) === loose(it.q)) warn('uebungen', `fix: Lösung unterscheidet sich nur im Akzent (Akzent Pflicht): ${w}`);
       sentenceWarn(w, 'fix-Lösung', a, it);
     }
     if (it.t === 'tr') {

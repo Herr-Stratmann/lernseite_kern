@@ -6,7 +6,7 @@
 //   → Prüfskript: evaluate(it, solve(it)).ok muss für jede Aufgabe gelten.
 //
 // env = { profile }  (Sprachprofil, siehe check.js)
-import { checkTyped, clean } from './check.js';
+import { checkTyped, clean, loose } from './check.js';
 
 /** Typen, die in den Fehlerspeicher („Mis errores“) dürfen: kurze Formate mit eindeutig richtig/falsch. */
 export const ELIGIBLE = new Set(['mc', 'gap', 'order', 'fix', 'tr', 'forma', 'match', 'tab']);
@@ -69,6 +69,8 @@ export function evaluate(it, response, env = {}) {
       // Unveränderter Satz wird nicht gewertet (Eingabe wackelt, nichts passiert).
       if (clean(response.text) === clean(it.q)) return R(false, { unchanged: true });
       const r = typed(response.text, it.a);
+      // Unterscheidet sich die Lösung nur im Akzent vom Fehlersatz, ist der Akzent die Aufgabe: nur exakt zählt.
+      if (r.ok && r.hint && loose(it.q) === loose(it.a[0])) return R(false, { expected: it.a[0] });
       return R(r.ok, { hint: !!r.hint, expected: r.expected || it.a[0] });
     }
     case 'tab': {

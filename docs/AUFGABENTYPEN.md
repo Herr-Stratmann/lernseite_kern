@@ -10,7 +10,7 @@ Format der Daten: `core/schema/aufgaben.schema.json`. Auswertung: `core/js/tasks
 | `match` | `q`, `pairs[[links, rechts]]` | `{values[]}` je Paar | alle Paare; leere Auswahl = `empty` (nicht werten) |
 | `order` | `w` (Kärtchen mit `|`), `a[]`, `de` | `{text}` Kärtchen mit Leerzeichen | eine der Lösungen nach `clean` |
 | `forma` | `w` (Bausteine mit `/`), `a[]`, `de?` | `{text}` | wie `gap` |
-| `fix` | `q` (fehlerhafter Satz), `a[]` | `{text}` | unveränderter Satz = `unchanged` (nicht werten) |
+| `fix` | `q` (fehlerhafter Satz), `a[]` | `{text}` | unveränderter Satz = `unchanged` (nicht werten); unterscheidet sich die Lösung nur im Akzent von `q`, gilt nur die exakte Schreibweise |
 | `tr` | `q`, `how`, `a[]` | `{text}` | wie `gap` |
 | `cloze` | `text` mit `{lösung/alt\|hinweis}`, `bank?` | `{texts[]}` je Lücke | ≥ 80 % der Lücken (`CLOZE_PASS`) |
 | `kasten` | `verb`, `subj[[anzeige, form]]`, `dest[[anzeige, verbindung]]`, `mid?`, `n?` | `{rows[{subj, dest, text}]}` | jede Zeile gegen `form + mid + verbindung`; „no“ davor erlaubt |
