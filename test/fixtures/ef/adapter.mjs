@@ -7,12 +7,15 @@ import { readFileSync } from 'node:fs';
 import { profile as es } from '../../../langpacks/es/profile.js';
 import { profile as de } from '../../../langpacks/de/profile.js';
 import { numberWords } from '../../../langpacks/es/zahlen.js';
+import { createSatzcheck } from '../../../langpacks/es/satzcheck.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const imp = (p) => import(pathToFileURL(join(here, 'js', p)).href);
-const [ex, ex2, topics, vocab, sc, checkin] = await Promise.all([
-  imp('data/exercises.js'), imp('data/exercises2.js'), imp('data/topics.js'), imp('data/vocab.js'), imp('satzcheck.js'), imp('data/checkin.js'),
+const [ex, ex2, topics, vocab, checkin] = await Promise.all([
+  imp('data/exercises.js'), imp('data/exercises2.js'), imp('data/topics.js'), imp('data/vocab.js'), imp('data/checkin.js'),
 ]);
+
+const sc = createSatzcheck({ VOCAB: vocab.VOCAB, EX: ex.EX, EX2: ex2.EX2 });
 
 export const id = 'ef';
 export const foreign = es;
