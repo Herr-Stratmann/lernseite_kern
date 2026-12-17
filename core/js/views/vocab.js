@@ -24,7 +24,7 @@ let selected = null;
 const zufallOf = (t) => VOCAB.filter((v) => oldSection(SECTIONS.find((s) => s.id === v.sec) || { id: v.sec }) && (t === 'todo' || v.type === t));
 
 export function renderMenu(app) {
-  selected ||= new Set(site?.vocabDefault ? site.vocabDefault(SECTIONS) : ['vamos']);
+  selected ||= new Set(site?.vocabDefault ? site.vocabDefault(SECTIONS) : SECTIONS.some((s) => s.id === 'vamos') ? ['vamos'] : SECTIONS.filter((s) => !oldSection(s)).map((s) => s.id));
   const due = dueCount();
   const modeBtns = h('div', { class: 'modes' });
   const isU1 = oldSection;

@@ -1,0 +1,2 @@
+# Korrekte Sätze (eine pro Zeile), die die Satzprüfung nie beanstanden darf. Beispiel:
+Estoy en casa.

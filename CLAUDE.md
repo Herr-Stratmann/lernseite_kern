@@ -1,6 +1,6 @@
 # CLAUDE.md für `lernseite_kern`
 
-Stand 17.12.2026, Schritte 1 und 2 (Struktur, reine Funktionen). Ausführliche Begründungen stehen in den Übergabedateien im Projektordner (nicht im Repo) und in `docs/`.
+Stand 17.12.2026, Schritte 1 bis 10 (Kern, Ansichten, Sprachpaket es, Template). Neue Seite: `docs/SEITE-EINRICHTEN.md`. Ausführliche Begründungen stehen in den Übergabedateien im Projektordner (nicht im Repo) und in `docs/`.
 
 ## Worum es geht
 
@@ -53,7 +53,7 @@ Stand 17.12.2026, Schritte 1 und 2 (Struktur, reine Funktionen). Ausführliche B
 
 ## Struktur (Zielbild)
 
-`core/` (`js/` reine Module, `css/`, `fonts/`, `tools/`, `schema/`) · `langpacks/es/` und `langpacks/de/` (Sprachprofil, Zahlwörter; Satzprüfung und LanguageTool folgen in Schritt 7) · `test/` (Einheitentests, `fixtures/ef/` = eingefrorene EF-Daten als Testfall) · `template/` (kommt in Schritt 10) · `docs/` (ARCHITEKTUR, AUFGABENTYPEN, DATENFORMATE, SPRACHPAKET, QUALITAET-CHECKLISTE).
+`core/` (`js/` reine Module, `css/`, `fonts/`, `tools/`, `schema/`) · `langpacks/es/` und `langpacks/de/` (Sprachprofil, Zahlwörter, Satzprüfung als Fabrik, LanguageTool) · `test/` (Einheitentests, `fixtures/ef/` = eingefrorene EF-Daten als Testfall) · `template/` (Vorlage für neue Seiten) · `docs/` (ARCHITEKTUR, AUFGABENTYPEN, DATENFORMATE, SPRACHPAKET, QUALITAET-CHECKLISTE).
 Reine Logik (Prüfung, Fortschritt, Aufgabenauswertung) liegt **ohne DOM** in `core/js/check.js`, `progress.js`, `tasks.js`, `vocab.js`; Ansichten und Prüfskript rufen dieselben Funktionen auf. Wer einen Aufgabentyp ändert, ändert `tasks.js` (`evaluate`, `solve`), das Schema und `docs/AUFGABENTYPEN.md`, nie nur die Ansicht. Der Kern importiert nie aus `langpacks/` oder aus einer Seite: Sprachprofil und Sprachpaket werden übergeben.
 
 ## Entschieden am 17.12.2026 (nicht erneut fragen)

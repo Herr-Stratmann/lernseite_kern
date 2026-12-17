@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>¡A practicar! NEUE SEITE</title>
+  <meta name="description" content="Lernen, üben und wiederholen: BESCHREIBUNG.">
+  <meta name="app-version" content="dev">
+  <meta name="theme-color" content="#16213E">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🇪🇸</text></svg>">
+  <link rel="stylesheet" href="core/css/fonts.css">
+  <link rel="stylesheet" href="core/css/tokens.css">
+  <link rel="stylesheet" href="core/css/base.css">
+  <link rel="stylesheet" href="core/css/components.css">
+  <link rel="stylesheet" href="core/css/lesen.css">
+  <link rel="stylesheet" href="core/css/update.css">
+</head>
+<body>
+  <a class="skip" href="#app">Zum Inhalt springen</a>
+  <header class="top">
+    <a class="brand" href="#/"><span class="logo" aria-hidden="true">¡A!</span><span><b>¡A practicar!</b><small>KURS UND KLASSE</small></span></a>
+    <div id="hud" class="hud"></div>
+  </header>
+  <main id="app" tabindex="-1"></main>
+  <nav class="nav" aria-label="Hauptnavigation">
+    <a href="#/" data-nav="inicio"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M2 7.2 7 2.5l5 4.7V12H8.6V8.8H5.4V12H2z" fill="currentColor"/></svg></span>Inicio</a>
+    <a href="#/lesen" data-nav="lesen"><span class="lb" style="--lc:#C8236A" aria-hidden="true">L</span>Lesen</a>
+    <a href="#/vocabulario" data-nav="vocabulario"><span class="lb" style="--lc:#1F5FBF" aria-hidden="true">V</span>Vokabeln</a>
+    <a href="#/gramatica" data-nav="gramatica"><span class="lb" style="--lc:#C46200" aria-hidden="true">G</span>Grammatik</a>
+    <a href="#/schreiben" data-nav="schreiben"><span class="lb" style="--lc:#14905A" aria-hidden="true">T</span>Schreiben</a>
+    <a href="#/progreso" data-nav="progreso"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1.5l1.7 3.6 3.8.5-2.8 2.7.7 3.9L7 10.3l-3.4 1.9.7-3.9L1.5 5.6l3.8-.5z" fill="currentColor"/></svg></span>Progreso</a>
+  </nav>
+  <div id="toasts" class="toasts"></div>
+  <noscript><p class="card">Bitte aktiviere JavaScript, um die Lernseite zu nutzen.</p></noscript>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

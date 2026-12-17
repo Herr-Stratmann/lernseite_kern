@@ -53,6 +53,11 @@ const TABLES = {
   creer: ['creo', 'crees', 'cree', 'creemos', 'creéis', 'creen'],
 };
 for (const list of Object.values(EX)) for (const it of list) if (it.t === 'tab' && it.a?.length === 6) TABLES[it.verb] = it.a;
+// Grundformen, falls die Seite keine Tabellenaufgabe dafür hat (die Seite kann sie mit eigenen Tabellen überschreiben)
+TABLES.tener ||= ['tengo', 'tienes', 'tiene', 'tenemos', 'tenéis', 'tienen'];
+TABLES.poder ||= ['puedo', 'puedes', 'puede', 'podemos', 'podéis', 'pueden'];
+TABLES.querer ||= ['quiero', 'quieres', 'quiere', 'queremos', 'queréis', 'quieren'];
+TABLES.preferir ||= ['prefiero', 'prefieres', 'prefiere', 'preferimos', 'preferís', 'prefieren'];
 // Regelmäßige Verben aus Unidad 1 (Lista cronológica), damit „Nosotros quedo …“ auffällt.
 // Verben, deren Formen auch Nomen sind (charla, forma, uso, repaso, recibo, mando), bleiben bewusst draußen.
 const ENDINGS = { ar: ['o', 'as', 'a', 'amos', 'áis', 'an'], er: ['o', 'es', 'e', 'emos', 'éis', 'en'], ir: ['o', 'es', 'e', 'imos', 'ís', 'en'] };
