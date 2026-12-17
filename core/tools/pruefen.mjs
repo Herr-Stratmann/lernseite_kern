@@ -37,7 +37,7 @@ const sentenceWarn = (w, what, text, it) => {
   const f = lang.checkSentence(text, { topic: it.topic }, lang.needRe);
   if (f.length) warn('saetze', `${what} wird von der Satzprüfung beanstandet: ${w}: „${text}“ → ${f.map((g) => g.msg).join('; ')}`);
 };
-const sig = (it) => JSON.stringify([it.t, it.q, it.w, it.verb, it.o, it.a, it.pairs, it.text]);
+const sig = (it) => JSON.stringify([it.t, it.q, it.w, it.verb, it.o, it.a, it.pairs, it.text, it.subj, it.dest]);
 
 // ---------------------------------------------------------------------------
 if (on('uebungen')) {
@@ -185,7 +185,7 @@ if (on('vokabeln')) {
     }
     // Tippen in der Muttersprache
     if (!checkNative(v.de, v, { profile: native }).ok) err('vokabeln', `Angezeigte deutsche Übersetzung wird nicht akzeptiert: ${tag}`);
-    for (const part of v.de.split(/\s*[,;/]\s*/)) if (part.trim() && !checkNative(part, v, { profile: native }).ok) warn('vokabeln', `Teil der deutschen Übersetzung wird abgewiesen: ${tag}: „${part}“`);
+    for (const part of v.de.split(/\s*[,;/]\s*/)) if (/\p{L}/u.test(part) && !checkNative(part, v, { profile: native }).ok) warn('vokabeln', `Teil der deutschen Übersetzung wird abgewiesen: ${tag}: „${part}“`);
     const dk = clean(v.de), ek = clean(v.fl);
     (deMap.get(dk) || deMap.set(dk, []).get(dk)).push(v);
     (esMap.get(ek) || esMap.set(ek, []).get(ek)).push(v);

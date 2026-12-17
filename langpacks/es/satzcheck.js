@@ -14,7 +14,20 @@
  * deshalb bekommt sie die Daten der Seite übergeben: createSatzcheck({ VOCAB, EX, EX2 }).
  * VOCAB: Einträge mit `es` (EF-Format); EX/EX2: Übungsdaten (Aufgaben je Station).
  */
-export function createSatzcheck({ VOCAB = [], EX = {}, EX2 = {} } = {}) {
+/**
+ * @param {object} cfg
+ * @param {object[]} cfg.VOCAB, cfg.EX, cfg.EX2  Daten der Seite (Wortschatz, Aufgaben)
+ * @param {object} [cfg.rules]  seitenspezifische Ergänzungen (alles optional, ergänzt die Standardregeln):
+ *   forms        { verb: [6 Formen] }, nur wenn keine Tabellenaufgabe das Verb liefert
+ *   tabsFillOnly true = Tabellenaufgaben ergänzen nur fehlende Verben (Tabellen in anderer Zeit als Präsens)
+ *   masc, fem    zusätzliche Nomen mit bekanntem Geschlecht (Listen)
+ *   topicRules   { stationId: [[Muster, Hinweis], …] }  Regeln je Station
+ *   compare      { stationId: [Prüffrage, …] }          Vergleichsfragen je Station
+ *   known        Liste bekannter Wörter (Grundwortschatz), knownForms: Zeichenkette weiterer Formen
+ *   pastForms    true = Imperfecto und Indefinido der bekannten Infinitive zählen als bekannt
+ *   unknownHint  Satzende des Hinweises „Wörter nicht erkannt“ (Standard: „Wörtern aus Unidad 1 und 2“)
+ */
+export function createSatzcheck({ VOCAB = [], EX = {}, EX2 = {}, rules = {} } = {}) {
 
 // ---------- Verbformen ----------
 // aus den Konjugationstabellen der Übungen, ergänzt um häufige Verben der Unidad
@@ -52,7 +65,14 @@ const TABLES = {
   pedir: ['pido', 'pides', 'pide', 'pedimos', 'pedís', 'piden'],
   creer: ['creo', 'crees', 'cree', 'creemos', 'creéis', 'creen'],
 };
-for (const list of Object.values(EX)) for (const it of list) if (it.t === 'tab' && it.a?.length === 6) TABLES[it.verb] = it.a;
+if (rules.tabsFillOnly) for (const [verb, forms] of Object.entries(rules.forms || {})) TABLES[verb] ||= forms;
+// Standard: Tabellenaufgaben überschreiben die Grundformen. Mit rules.tabsFillOnly nur fehlende Verben ergänzen
+// (nötig, wenn die Tabellen andere Zeiten als das Präsens zeigen, z. B. Imperfecto) und Tabellen mit Leerzeichen auslassen.
+for (const list of Object.values(EX)) for (const it of list) {
+  if (it.t !== 'tab' || it.a?.length !== 6) continue;
+  if (rules.tabsFillOnly) { if (!TABLES[it.verb] && !it.a.some((f) => /\s/.test(f))) TABLES[it.verb] = it.a; } else TABLES[it.verb] = it.a;
+}
+if (!rules.tabsFillOnly) for (const [verb, forms] of Object.entries(rules.forms || {})) TABLES[verb] ||= forms;
 // Grundformen, falls die Seite keine Tabellenaufgabe dafür hat (die Seite kann sie mit eigenen Tabellen überschreiben)
 TABLES.tener ||= ['tengo', 'tienes', 'tiene', 'tenemos', 'tenéis', 'tienen'];
 TABLES.poder ||= ['puedo', 'puedes', 'puede', 'podemos', 'podéis', 'pueden'];
@@ -82,6 +102,8 @@ const TIME_N = /^(lunes|martes|miércoles|miercoles|jueves|viernes|sábados?|sab
 // ---------- Nomen: Geschlecht und Zahl (grob) ----------
 const MASC = new Set(['día', 'dia', 'mapa', 'programa', 'tema', 'sistema', 'diploma', 'drama', 'problema', 'idioma', 'sofá', 'planeta', 'clima', 'parque', 'coche', 'hombre', 'padre', 'cine', 'nombre', 'deporte', 'restaurante', 'puente', 'tomate', 'chocolate', 'bar', 'hotel', 'jardín', 'autobús', 'tren', 'avión', 'país', 'café', 'árbol', 'color', 'profesor', 'mar', 'pueblo', 'barrio', 'instituto', 'colegio', 'polideportivo', 'museo', 'centro', 'perro', 'gato', 'hermano', 'abuelo', 'tío', 'primo', 'amigo', 'piso', 'mes', 'lugar', 'móvil', 'ordenador', 'estadio', 'aeropuerto', 'zumo', 'refresco', 'bocadillo', 'queso', 'tráfico', 'ruido', 'río', 'lago', 'monumento', 'supermercado', 'mercado', 'hospital', 'edificio', 'estudiante', 'deber', 'deberes']);
 const FEM = new Set(['mano', 'foto', 'moto', 'radio', 'calle', 'noche', 'clase', 'gente', 'tarde', 'leche', 'madre', 'ciudad', 'nariz', 'flor', 'catedral', 'estación', 'habitación', 'televisión', 'piscina', 'plaza', 'casa', 'tienda', 'iglesia', 'playa', 'música', 'hermana', 'abuela', 'tía', 'prima', 'amiga', 'familia', 'profesora', 'cafetería', 'biblioteca', 'escuela', 'calle', 'parada', 'pizza', 'fruta', 'naranja', 'gata', 'perra', 'mascota', 'región', 'capital', 'universidad', 'gente']);
+(rules.masc || []).forEach((w) => MASC.add(w));
+(rules.fem || []).forEach((w) => FEM.add(w));
 const EPI = new Set(['turista', 'deportista', 'artista', 'pianista', 'periodista', 'dentista', 'guitarrista', 'futbolista', 'ciclista', 'cantante', 'estudiante', 'joven']); // Nomen für beide Geschlechter: kein festes Genus
 const SG_S = new Set(['cumpleaños', 'paraguas', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'autobús', 'país', 'mes', 'inglés', 'francés', 'japonés', 'portugués', 'tenis', 'virus', 'análisis', 'gas', 'compás']);
 function noun(w) {
@@ -414,6 +436,7 @@ const COMPARE = {
   hacer: ['yo hago, yo salgo (unregelmäßig in der yo-Form).', 'Die Form passt zur Person.'],
   'c-qu': ['ca, co, cu – aber que, qui.', 'Akzente und Satzzeichen stimmen.'],
 };
+Object.assign(COMPARE, rules.compare || {});
 const COMPARE_ALL = 'Akzente, ¿ … ? und ¡ … ! stimmen.';
 
 // ---------- Plausibilität: ist das überhaupt ein spanischer Satz mit bekannten Wörtern? ----------
@@ -422,7 +445,17 @@ const NUMW = 'cero uno una un dos tres cuatro cinco seis siete ocho nueve diez o
 const stem = (w) => plain(w.toLowerCase()).replace(/(es|s)$/, '').replace(/[aoe]$/, '');
 const KNOWN = new Set();
 const addKnown = (str) => { for (const m of String(str).matchAll(/\p{L}+/gu)) KNOWN.add(stem(m[0])); };
-FUNC.concat(NUMW).forEach(addKnown);
+FUNC.concat(NUMW, rules.known || []).forEach(addKnown);
+if (rules.pastForms) {
+  // Imperfecto und Indefinido aller regelmäßigen Verben aus dem Grundwortschatz und dem Vokabelteil
+  const IMPF = { ar: ['aba', 'abas', 'ábamos', 'abais', 'aban'], er: ['ía', 'ías', 'íamos', 'íais', 'ían'], ir: ['ía', 'ías', 'íamos', 'íais', 'ían'] };
+  const INDF = { ar: ['é', 'aste', 'ó', 'amos', 'asteis', 'aron'], er: ['í', 'iste', 'ió', 'imos', 'isteis', 'ieron'], ir: ['í', 'iste', 'ió', 'imos', 'isteis', 'ieron'] };
+  for (const inf of [...(rules.known || []), ...VOCAB.map((v) => v.es.toLowerCase().split(/[\s,(/]/)[0].replace(/se$/, ''))]) {
+    const m = inf.match(/^(\p{L}{2,}?)(ar|er|ir)$/u);
+    if (m) [...IMPF[m[2]], ...INDF[m[2]]].forEach((e) => addKnown(m[1] + e));
+  }
+}
+if (rules.knownForms) rules.knownForms.split(' ').forEach(addKnown);
 for (const v of VOCAB) addKnown(v.es);
 for (const list of Object.values(EX)) for (const x of list) { if (x.model) addKnown(x.model); if (x.a) [].concat(x.a).forEach((y) => typeof y === 'string' && addKnown(y)); }
 for (const list of Object.values(EX2)) for (const x of list) { if (x.model) addKnown(x.model); if (x.t === 'cloze') addKnown(x.text.replace(/\{([^|}]*)\|[^}]*\}/g, '$1')); if (x.t === 'order') addKnown(x.a.join(' ')); }
@@ -445,7 +478,7 @@ function plausibility(text) {
   const words = T.filter((t, i) => !(i > 0 && /^\p{Lu}/u.test(t.o)));
   const unknown = words.filter((t) => !KNOWN.has(stem(t.w)));
   if (words.length && unknown.length / words.length > 0.5) {
-    return `Die Seite erkennt die meisten Wörter nicht (z. B. „${unknown[0].o}“). Schreib einen Satz auf Spanisch mit Wörtern aus Unidad 1 und 2.`;
+    return `Die Seite erkennt die meisten Wörter nicht (z. B. „${unknown[0].o}“). Schreib einen Satz auf Spanisch mit ${rules.unknownHint || 'Wörtern aus Unidad 1 und 2'}.`;
   }
   return null;
 }
@@ -453,5 +486,6 @@ function plausibility(text) {
 /** Zahl als Wort enthalten? (Aufgaben, die „Schreib die Zahl als Wort“ verlangen) */
 const hasNumberWord = (text) => tokens(text).some((t) => t.word && (NUMW.includes(t.w) || /(cient|inient)(os|as)$/.test(t.w) || /^(veinti|dieci)\p{L}+$/u.test(t.w)));
 
+  Object.assign(TOPIC_RULES, rules.topicRules || {});
   return { checkSentence, checkPersons, TOPIC_RULES, COMPARE, COMPARE_ALL, plausibility, hasNumberWord };
 }
