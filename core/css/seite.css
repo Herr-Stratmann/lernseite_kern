@@ -4,3 +4,4 @@
 .about p { margin: .35rem 0; }
 
 .dir-switch { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 6px 0 12px; }
+.sec-body .meter { flex: none; min-height: 8px; } /* Fortschrittsbalken in Vokabelkacheln überall gleich hoch */

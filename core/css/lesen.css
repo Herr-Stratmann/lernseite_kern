@@ -1,4 +1,4 @@
-/* Lesen-Bereich (Seiten mit Lesetexten statt Hörtexten, z. B. WPS): Linienfarbe L, Textanzeige, Zufall-Wiederholung */
+/* Lesen-Bereich (Seiten mit Lesetexten statt Hörtexten, z. B. WPS): Linienfarbe L, Textanzeige, Zufall-Wiederholung (Hinweis: Alle Seiten laden dieselben Kern-CSS-Dateien) */
 :root { --L: #C8236A; }
 .srcbox { margin-top: 14px; } .srcbox summary { cursor: pointer; color: var(--V); font-weight: 700; min-height: 44px; display: flex; align-items: center; }
 .readtext { margin: 8px 0 12px; max-width: 72ch; }
@@ -6,4 +6,3 @@
 .readtext .rl-no { color: var(--muted); font-family: var(--sign); font-size: .95rem; text-align: right; padding-top: 2px; }
 .readtext .rl-t b { color: var(--ink); }
 .zufall select { min-height: 44px; font: inherit; margin: 0 8px 8px 0; }
-.sec-body .meter { flex: none; min-height: 8px; }
