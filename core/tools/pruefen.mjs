@@ -13,6 +13,7 @@ import { clean, loose, checkTyped, checkNative, foreignAnswers, nativeAnswers, s
 import { evaluate, solve, parseCloze, filledCloze, clozeBracketsOk, kastenAll, modelProblems, TYPES, ELIGIBLE } from '../js/tasks.js';
 import * as P from '../js/progress.js';
 import { idProblems, migrateVocabIds } from '../js/vocab.js';
+import { keyOf } from '../js/errors.js';
 
 const args = process.argv.slice(2);
 const adapterPath = args.find((a) => !a.startsWith('--') && /\.m?js$/.test(a));
@@ -280,8 +281,13 @@ if (on('logik')) {
     if (it.topic.startsWith('vocab:') && !A.sections.some((s) => s.id === it.topic.slice(6))) err('logik', `${w}: unbekannter Abschnitt`);
   }
   if (A.checkinItems) { const cov = new Set(A.checkinItems.map((i) => i.topic)); for (const g of A.topicList) if (!cov.has(g.id)) warn('logik', `Check-in deckt Station ${g.id} nicht ab`); }
-  // ---- Mis errores / Fehlerspeicher: kommt mit errors.js (Schritt 4) ----
-  void ELIGIBLE;
+  // ---- Mis errores: genug Aufgaben für „neuer Satz, gleiche Regel“, keine doppelten Schlüssel ----
+  for (const g of A.topicList) {
+    const pool = A.items.filter((i) => i.topic === g.id && (!i.p || i.p <= 3) && ELIGIBLE.has(i.t));
+    if (pool.length < 4) warn('logik', `Mis errores: Station ${g.id} hat nur ${pool.length} Aufgaben für „neuer Satz, gleiche Regel“`);
+    const keys = pool.map((i) => keyOf(g.id, i));
+    if (new Set(keys).size !== keys.length) warn('logik', `Mis errores: Station ${g.id} hat Aufgaben mit gleichem Schlüssel (gleiche Aufgabe doppelt)`);
+  }
 }
 
 // ---------------------------------------------------------------------------

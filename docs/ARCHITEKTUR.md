@@ -26,6 +26,9 @@ Kein Modul unter `core/js/` greift auf `document`, `window` oder `localStorage` 
 | `progress.js` | `vocabStep`, `isSolid`, `sectionStats`, `topicLevelOf`, `vocabLevelOf`, `recommendedPaso`, `recordPaso`, `xpFor`, `touchStreak`, `currentStreak`, `weekSummary`, `needsSave` |
 | `tasks.js` | `evaluate(it, response, env)`, `solve(it)`, `parseCloze`, `kastenExpected`, `writeProblems`, `modelProblems`, `ELIGIBLE`, `NO_RETRY` |
 | `vocab.js` | `buildVocab`, `legacyId`, `migrateVocabIds`, `idProblems` |
+| `store.js` | `createStore({siteId, storageKey, storage, vocab, …})`, `migrateState`, Sichern (`exportCode`, `exportLink`, `decodeCode`); Speicher wird übergeben, kein DOM |
+| `errors.js` | `createErrors(store, {poolFor, hasTopic})`: Fehlerspeicher, Fehlerrunde |
+| `reco.js`, `jetzt.js` | `recommendations(ctx)`, `buildPlan(ctx)`, `createPlanTracker()`: reine Funktionen, Quellen und Routen werden übergeben |
 
 `evaluate` und `solve` sind das Paar, auf dem das Prüfskript beruht: **Jede Musterlösung muss `evaluate(it, solve(it)).ok` bestehen.**
 
@@ -35,7 +38,7 @@ Die Regeln aus `CLAUDE.md` („Fachliche Regeln“) sind in `progress.js` und `c
 
 ## Fahrplan
 
-Schritt 3 (Werkzeuge) ist erledigt · 4 Store, Fehlerspeicher, Empfehlungen, Jetzt üben mit Schemaversion · 5 CSS-Tokens, Fokus-Modus · 6 Ansichten · 7 Sprachpaket `es` (Satzprüfung, LanguageTool) · 8 EF-Seite umstellen · 9 WPS umstellen · 10 Template.
+Schritte 3 (Werkzeuge) und 4 (Store, Fehlerspeicher, Empfehlungen, Jetzt üben mit Schemaversion) sind erledigt · 5 CSS-Tokens, Fokus-Modus · 6 Ansichten · 7 Sprachpaket `es` (Satzprüfung, LanguageTool) · 8 EF-Seite umstellen · 9 WPS umstellen · 10 Template.
 
 ## Werkzeuge einer Seite
 

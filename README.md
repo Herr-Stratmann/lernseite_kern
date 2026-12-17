@@ -6,7 +6,7 @@ Gemeinsamer technischer Kern für statische Lernseiten (Antwortprüfung, Fortsch
 
 ## Stand
 
-Erledigt: Schritte 1 und 2 (Struktur, reine Funktionen ohne DOM) und 3 (Werkzeuge).
+Erledigt: Schritte 1 und 2 (Struktur, reine Funktionen), 3 (Werkzeuge) und 4 (Store mit Schemaversion, Fehlerspeicher, Empfehlungen, Jetzt üben).
 
 | Modul | Aufgabe |
 | --- | --- |
@@ -15,6 +15,7 @@ Erledigt: Schritte 1 und 2 (Struktur, reine Funktionen ohne DOM) und 3 (Werkzeug
 | `core/js/tasks.js` | Auswertung aller Aufgabentypen (`evaluate`, `solve`), Lückentext, Satzbaukasten, Schreibaufgabe |
 | `core/js/vocab.js` | Vokabelliste mit stabilen IDs, Migration alter IDs |
 | `core/tools/pruefen.mjs` | Prüfskript (nutzt dieselben Module wie die Seiten) |
+| `core/js/store.js`, `errors.js`, `reco.js`, `jetzt.js` | Lernstand mit Schemaversion und Migration, Fehlerspeicher, Empfehlungen, Jetzt-üben-Plan (Speicher und Daten werden übergeben) |
 | `core/js/update.js`, `version.js` | Update-Banner („Dein Lernstand bleibt erhalten“), Versionszeile |
 | `core/tools/stamp.py` | Versionsstempel: Hash, `version.json`, Import-Map mit `?v=`, Version X.Y.Z |
 | `core/tools/sync-core.mjs` | Kern-Version in eine Seite kopieren (`--tag`, `--from`, `--check`) |
