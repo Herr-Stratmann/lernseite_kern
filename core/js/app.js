@@ -21,7 +21,7 @@ const ROUTES_ALL = [
   [/^red$/, home.renderNetwork],
   [/^checkin$/, checkin.render, 'checkin'],
   [/^vocabulario$/, vocab.renderMenu],
-  [/^vocabulario\/(\w+)\/([\w,]+)$/, vocab.renderSession],
+  [/^vocabulario\/(\w+)\/([\w,-]+)$/, vocab.renderSession],
   [/^gramatica$/, grammar.renderList],
   [/^gramatica\/([\w-]+)$/, grammar.renderTopic],
   [/^ejercicios\/([\w-]+)(?:\/(\w+))?$/, practice.renderPractice],
