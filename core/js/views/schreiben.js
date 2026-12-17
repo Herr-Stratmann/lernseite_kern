@@ -7,7 +7,8 @@
 import { state, save, topicLevel, LEVELS, saveDraft, finishWriting } from '../runtime.js';
 import { TASKS, taskById, sameStarts } from '../runtime.js';
 import { checkSentence } from '../runtime.js';
-import { SCHREIBEN_CAN } from '../runtime.js';
+import { SCHREIBEN_CAN, textById, feature } from '../runtime.js';
+import { textBox } from './lesen.js';
 import { fill, h, task, ref, toast } from '../ui.js';
 import { metroLine, lineBadge, legend } from '../lines.js';
 import { accentBar } from './checkin.js';
@@ -347,6 +348,8 @@ export function renderTask(app, id) {
       h('p', { class: 'level-line' }, h('span', { class: `dot d${lvl}`, style: '--lc:#14905A' }), `${LEVELS[lvl].es}: ${lvl === 3 ? 'an zwei Tagen geschrieben' : lvl === 2 ? 'einmal abgeschlossen' : lvl === 1 ? 'Entwurf gespeichert' : 'noch nicht geschrieben'}`)),
     h('section', { class: 'panel writing-task' },
       task('Escribe un texto.', tk.situation),
+      tk.source && feature('lesen') && textById(tk.source) ? h('details', { class: 'srcbox', open: true }, h('summary', {}, `Der Text: ${textById(tk.source).title}`), textBox(textById(tk.source)),
+        h('p', { class: 'muted small' }, 'Schau beim Schreiben nur auf die Hauptpunkte. Schreib in eigenen Worten und im Präsens, ohne Sätze abzuschreiben.')) : null,
       h('p', { class: 'points-head' }, 'Das muss in deinem Text vorkommen:'),
       h('ol', { class: 'points' }, tk.points.map((p) => h('li', {}, p.de))),
       h('p', { class: 'min-words' }, `Mindestens ${tk.min} Wörter`)),

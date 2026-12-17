@@ -4,6 +4,7 @@
 //
 // config = {
 //   id, title, storageKey,                 Pflicht, storageKey eindeutig je Seite
+//   textArea: 'hoeren' | 'lesen',          Textbereich (Standard hoeren), data.hoeren liefert die Texte (TEXTS)
 //   lines, features, texts,                Linien (siehe lines.js), Funktionen an/aus, Texte der Seite
 //   badges, extraState,                    Abzeichen-Texte, zusätzliche Standfelder (z. B. {probe: []})
 //   lang: { profile, native, satz, languagetool },   Sprachprofile, Satzprüfung (createSatzcheck), LanguageTool
@@ -28,8 +29,8 @@ export let state, save, on, addXP, recordAnswer, vocabResult, sectionStats, dueC
   saveDraft, finishWriting, xpToday, currentStreak, checkBadges, markSaved, exportCode, exportLink, decodeCode, replaceState, resetState;
 export let noteResult, isDue, buildRound, errorCounts, errorList;
 export let BADGES = [];
-export let GRAMMAR = [], HOEREN_CAN = [], SCHREIBEN_CAN = [], grammarById = () => undefined;
-export let SECTIONS = [], VOCAB = [];
+export let GRAMMAR = [], HOEREN_CAN = [], LESEN_CAN = [], SCHREIBEN_CAN = [], grammarById = () => undefined;
+export let SECTIONS = [], VOCAB = [], PLAN_OLD = [], TYPES = [];
 export let EX = {}, EX2 = {}, PERSONS = [], numberItems = () => [], numEs = () => '', needRe = (s) => new RegExp(s, 'iu');
 export let CHECKIN_ITEMS = [], CHECKIN_SELF = [];
 export let TEXTS = [], textById = () => undefined;
@@ -38,6 +39,12 @@ export let PROBE_TEXT = null, PROBE_MINUTES = 75, PROBE_WG = [], PROBE_WRITE = n
 export let checkSentence = () => [], checkPersons = () => [], plausibility = () => null, hasNumberWord = () => false, COMPARE = {}, COMPARE_ALL = '';
 export let checkSpanish, LTError, LT_MESSAGES = {}, ltConsent = () => false, setLtConsent = () => {}, explain = () => ({});
 export let profile = check.NEUTRAL, nativeProfile = check.NEUTRAL;
+/** Der Textbereich der Seite: Hören (EF, Standard) oder Lesen (WPS). Bestimmt Linie, Route, Lernstand-Präfix und Texte. */
+export const TEXT_AREAS = {
+  hoeren: { key: 'hoeren', line: 'H', icon: '🎧', route: 'hoeren', feature: 'hoeren', noun: 'Hörtexten', sub: 'Hörverstehen', why: 'Ein Hörtext, den du noch nicht sicher verstanden hast.' },
+  lesen: { key: 'lesen', line: 'L', icon: '📖', route: 'lesen', feature: 'lesen', noun: 'Lesetexten', sub: 'Leseverstehen', why: 'Ein Lesetext, den du noch nicht sicher verstanden hast.' },
+};
+export let textArea = TEXT_AREAS.hoeren;
 
 // Antwortprüfung mit dem Sprachprofil der Seite
 export const clean = check.clean, loose = check.loose;
@@ -57,10 +64,11 @@ export function initSite(config) {
   site = config;
   const d = config.data || {};
   const lang = config.lang || {};
+  textArea = { ...TEXT_AREAS[config.textArea || 'hoeren'] };
   profile = lang.profile || check.NEUTRAL; nativeProfile = lang.native || check.NEUTRAL;
 
-  ({ GRAMMAR = [], HOEREN_CAN = [], SCHREIBEN_CAN = [], grammarById = () => undefined } = d.topics || {});
-  ({ SECTIONS = [], VOCAB = [] } = d.vocab || {});
+  ({ GRAMMAR = [], HOEREN_CAN = [], LESEN_CAN = [], SCHREIBEN_CAN = [], grammarById = () => undefined } = d.topics || {});
+  ({ SECTIONS = [], VOCAB = [], PLAN_OLD = [], TYPES = [] } = d.vocab || {});
   ({ EX = {}, PERSONS = [], numberItems = () => [], numEs = () => '' } = d.exercises || {});
   ({ EX2 = {}, needRe = (s) => new RegExp(s, 'iu') } = d.exercises2 || {});
   ({ CHECKIN_ITEMS = [], CHECKIN_SELF = [] } = d.checkin || {});
@@ -78,7 +86,7 @@ export function initSite(config) {
   store = createStore({
     siteId: config.id, storageKey: config.storageKey, storage: config.storage || globalThis.localStorage,
     vocab: VOCAB.map((v) => ({ id: v.id, legacyId: v.legacyId ?? v.id, sec: v.sec })),
-    topicIds: GRAMMAR.map((g) => g.id), listenIds: TEXTS.map((t) => t.id),
+    topicIds: GRAMMAR.map((g) => g.id), listenIds: TEXTS.map((t) => t.id), textKey: textArea.key,
     badges: BADGES, extraState: config.extraState, location: config.location || globalThis.location,
   });
   ({ state, save, on, addXP, recordAnswer, vocabResult, sectionStats, dueCount, topicLevel, needsSave, weekSummary,
@@ -101,6 +109,6 @@ export function initSite(config) {
 
 // ---- Empfehlungen und „Jetzt üben“ (Quellen aus der Seite) ----
 const recoCtx = () => ({ due: dueCount(), errDue: errorCounts().due, checkin: state.checkin, topics: GRAMMAR, sections: SECTIONS,
-  texts: feature('hoeren') ? TEXTS : [], tasks: feature('schreiben') ? TASKS : [], level: topicLevel, routes: site.routes });
+  texts: feature(textArea.feature) ? TEXTS : [], textArea, tasks: feature('schreiben') ? TASKS : [], level: topicLevel, routes: site.routes });
 export const recommendations = (max = 4) => recosOf(recoCtx(), max);
-export const buildPlan = () => buildPlanOf({ due: dueCount(), errDue: errorCounts().due, recos: recosOf(recoCtx(), 60), routes: site.routes });
+export const buildPlan = () => buildPlanOf({ due: dueCount(), errDue: errorCounts().due, recos: recosOf(recoCtx(), 60), routes: site.routes, textLine: textArea.line });

@@ -27,7 +27,7 @@ export function buildPlan(ctx) {
   for (const pick of picks) {
     if (steps.length >= 2) break;
     const r = ctx.recos.find(pick);
-    if (r) steps.push({ href: r.href, line: r.icon === '📚' ? 'V' : r.icon === '🎧' ? 'H' : 'T', label: r.icon === '📚' ? '10 neue Vokabeln' : r.label });
+    if (r) steps.push({ href: r.href, line: r.icon === '📚' ? 'V' : r.icon === '✍️' ? 'T' : (ctx.textLine || 'H'), label: r.icon === '📚' ? '10 neue Vokabeln' : r.label });
   }
   return steps.slice(0, 3);
 }

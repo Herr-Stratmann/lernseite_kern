@@ -1,6 +1,6 @@
 // Startseite (Variante A, siehe DESIGN.md): Anzeigetafel, fällige Vokabeln, vier Linien-Karten.
 // Das vollständige Liniennetz mit allen Stationen und „kann ich“-Häkchen liegt unter #/red.
-import { state, topicLevel, dueCount, sectionStats, needsSave, weekSummary, text } from '../runtime.js';
+import { textArea, feature, state, topicLevel, dueCount, sectionStats, needsSave, weekSummary, text } from '../runtime.js';
 import { GRAMMAR } from '../runtime.js';
 import { SECTIONS } from '../runtime.js';
 import { TEXTS } from '../runtime.js';
@@ -16,7 +16,7 @@ function lineSummaries() {
   const pct = (levels) => (levels.length ? Math.round((levels.reduce((a, b) => a + b, 0) / (levels.length * 3)) * 100) : 0);
   const firstOpen = (items) => items.find((x) => x.level < 3) || null;
 
-  const hItems = TEXTS.map((t) => ({ label: t.title, level: topicLevel('hoeren:' + t.id) }));
+  const hItems = TEXTS.map((t) => ({ label: t.title, level: topicLevel(textArea.key + ':' + t.id) }));
   const vItems = SECTIONS.map((s) => ({ label: s.title, level: topicLevel('vocab:' + s.id), st: sectionStats(s.id) }));
   const gItems = GRAMMAR.map((g) => ({ label: g.es, level: topicLevel(g.id) }));
   const tItems = TASKS.map((t) => ({ label: t.title, level: topicLevel('schreiben:' + t.id) }));
@@ -24,14 +24,14 @@ function lineSummaries() {
   const sure = (items) => items.filter((x) => x.level >= 2).length;
 
   return [
-    { id: 'H', href: '#/hoeren', pct: pct(hItems.map((x) => x.level)), done: `${sure(hItems)} von ${hItems.length} Hörtexten sicher`, next: firstOpen(hItems) },
+    { id: textArea.line, href: '#/' + textArea.route, pct: pct(hItems.map((x) => x.level)), done: `${sure(hItems)} von ${hItems.length} ${textArea.noun} sicher`, next: firstOpen(hItems) },
     { id: 'V', href: '#/vocabulario', pct: words[1] ? Math.round((words[0] / words[1]) * 100) : 0, done: `${words[0]} von ${words[1]} Wörtern sicher`, next: firstOpen(vItems) },
     { id: 'G', href: '#/gramatica', pct: pct(gItems.map((x) => x.level)), done: `${gItems.filter((x) => x.level === 3).length} von ${gItems.length} Stationen dominado`, next: firstOpen(gItems) },
     { id: 'T', href: '#/schreiben', pct: pct(tItems.map((x) => x.level)), done: `${sure(tItems)} von ${tItems.length} Aufgaben geschafft`, next: firstOpen(tItems) },
   ];
 }
 
-const ICON_TO_LINE = { '🔁': 'V', '📚': 'V', '🧩': 'G', '🩹': 'G', '🎧': 'H', '✍️': 'T' };
+const ICON_TO_LINE = () => ({ '🔁': 'V', '📚': 'V', '🧩': 'G', '🩹': 'G', [textArea.icon]: textArea.line, '✍️': 'T' });
 
 /** Die Wochenmeldung als ein Satz, z. B. „Letzte 7 Tage: an 4 Tagen geübt, 12 Wörter neu sicher und 4 Fehler überwunden.“ */
 function weekLine() {
@@ -56,12 +56,12 @@ export function render(app) {
   const board = h('section', { class: 'board', 'aria-label': 'Nächste Station' },
     h('p', { class: 'board-top' }, h('span', {}, 'Próxima parada'), h('span', { class: 'board-de' }, 'Nächste Station')),
     first
-      ? h('a', { class: 'board-main', href: first.href }, lineBadge(ICON_TO_LINE[first.icon] || 'G', 'big'),
+      ? h('a', { class: 'board-main', href: first.href }, lineBadge(ICON_TO_LINE()[first.icon] || 'G', 'big'),
           h('span', { class: 'board-name' }, h('b', {}, first.label), h('small', {}, first.why)), go)
       : h('a', { class: 'board-main', href: '#/checkin' }, h('span', { class: 'lb big check', 'aria-hidden': 'true' }, '✓'),
           h('span', { class: 'board-name' }, h('b', {}, 'Check-in'), h('small', {}, 'Rund 10 Minuten. Danach weißt du, was schon sitzt, und bekommst passende Übungen vorgeschlagen.')), go),
     first && recos.length > 1 ? h('div', { class: 'board-next' }, h('span', { class: 'board-label' }, 'Después'),
-      h('ul', {}, recos.slice(1).map((r) => h('li', {}, h('a', { href: r.href }, lineBadge(ICON_TO_LINE[r.icon] || 'G', 'small'), r.label))))) : null,
+      h('ul', {}, recos.slice(1).map((r) => h('li', {}, h('a', { href: r.href }, lineBadge(ICON_TO_LINE()[r.icon] || 'G', 'small'), r.label))))) : null,
     plan.length ? h('a', { class: 'board-alt', href: '#/jetzt' }, h('b', {}, 'Oder: Jetzt üben'), h('small', {}, `Rund 10 Minuten: ${plan.map((x) => x.label).join(', ')}.`), h('span', { 'aria-hidden': 'true' }, '›')) : null,
   );
   app.append(board);
@@ -101,7 +101,7 @@ export function render(app) {
         h('span', { class: 'line-card-foot' }, h('span', {}, l.done), l.next ? h('b', {}, `${l.next.label} ›`) : h('b', {}, '¡Todo dominado!')));
     })),
     h('p', { class: 'home-links' },
-      h('a', { href: '#/probeklausur' }, 'Probeklausur'),
+      feature('probe') ? h('a', { href: '#/probeklausur' }, 'Probeklausur') : null,
       h('a', { href: '#/checkin' }, state.checkin ? `Check-in wiederholen (zuletzt ${state.checkin.date.split('-').reverse().join('.')})` : 'Check-in machen'),
       h('a', { href: '#/guardar' }, 'Fortschritt sichern')),
     h('aside', { class: 'about', 'aria-labelledby': 'about-h' },
@@ -131,7 +131,7 @@ export function renderNetwork(app) {
       h('p', {}, text('networkIntro', 'Unidad 2, Mi mundo y yo. Jede Linie ist ein Bereich der Klausur, jede Station ein Thema. Hake ab, was du schon sicher kannst.')),
       legend()),
     h('div', { class: 'network' },
-      metroLine('H', TEXTS.map((t) => ({ label: t.title, sub: `Thema: ${t.theme}`, level: topicLevel('hoeren:' + t.id), href: `#/hoeren/${t.id}`, can: 'h-' + t.id }))),
+      metroLine(textArea.line, TEXTS.map((t) => ({ label: t.title, sub: `Thema: ${t.theme}`, level: topicLevel(textArea.key + ':' + t.id), href: `#/${textArea.route}/${t.id}`, can: textArea.line.toLowerCase() + '-' + t.id }))),
       metroLine('V', SECTIONS.map((s) => {
         const st = sectionStats(s.id);
         return { label: s.title, sub: `${s.sub}. ${st.solid} von ${st.total} Wörtern sicher.`, level: topicLevel('vocab:' + s.id), href: `#/vocabulario/erkennen/${s.id}`, can: 'vocab-' + s.id };

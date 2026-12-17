@@ -41,8 +41,9 @@ export function recommendations(ctx, max = 4) {
     if (sc && sc[0] < sc[1]) { prio += sc[1] >= 2 ? 15 : 5; why = sc[1] >= 2 ? `Im Check-in ${sc[1] - sc[0]} von ${sc[1]} Wörtern falsch.` : 'Im Check-in eine Frage falsch (nur ein Hinweis).'; }
     out.push({ prio, icon: '📚', label: `Vokabeln ${s.title}`, sub: s.sub, why, href: R.vocab(s.id) });
   }
-  const nextText = (ctx.texts || []).find((t) => ctx.level('hoeren:' + t.id) < 2);
-  if (nextText) out.push({ prio: 6 + (ci?.self ? (3 - (ci.self.hoeren ?? 3)) * 10 : 0), icon: '🎧', label: nextText.title, sub: 'Hörverstehen', why: 'Ein Hörtext, den du noch nicht sicher verstanden hast.', href: R.text(nextText.id) });
+  const ta = { key: 'hoeren', icon: '🎧', sub: 'Hörverstehen', why: 'Ein Hörtext, den du noch nicht sicher verstanden hast.', ...(ctx.textArea || {}) };
+  const nextText = (ctx.texts || []).find((t) => ctx.level(ta.key + ':' + t.id) < 2);
+  if (nextText) out.push({ prio: 6 + (ci?.self ? (3 - (ci.self[ta.key] ?? 3)) * 10 : 0), icon: ta.icon, label: nextText.title, sub: ta.sub, why: ta.why, href: R.text(nextText.id) });
   const nextTask = (ctx.tasks || []).find((t) => ctx.level('schreiben:' + t.id) < 2);
   if (nextTask) out.push({ prio: 5 + (ci?.self ? (3 - (ci.self.schreiben ?? 3)) * 10 : 0), icon: '✍️', label: nextTask.title, sub: 'Textproduktion', why: 'Eine Schreibaufgabe, die du noch nicht abgeschlossen hast.', href: R.task(nextTask.id) });
   return out.sort((a, b) => b.prio - a.prio).slice(0, max);

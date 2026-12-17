@@ -1,4 +1,4 @@
-import { state, save, recordAnswer, checkBadges, dayStr } from '../runtime.js';
+import { textArea, state, save, recordAnswer, checkBadges, dayStr } from '../runtime.js';
 import { noteResult } from '../runtime.js';
 import { CHECKIN_ITEMS, CHECKIN_SELF } from '../runtime.js';
 import { GRAMMAR, grammarById } from '../runtime.js';
@@ -132,7 +132,7 @@ function selfAssess(app, scores) {
   const note = h('p', { class: 'small', role: 'alert' });
   app.replaceChildren(h('section', { class: 'panel' },
     h('h2', {}, '¿Qué tal? ', h('span', { class: 'de-sub' }, 'Wie sicher fühlst du dich?')),
-    h('p', { class: 'muted' }, 'Hörverstehen und Schreiben lassen sich in einem kurzen Check-in schlecht testen. Schätze dich deshalb selbst ein.'),
+    h('p', { class: 'muted' }, textArea.sub + ' und Schreiben lassen sich in einem kurzen Check-in schlecht testen. Schätze dich deshalb selbst ein.'),
     CHECKIN_SELF.map((q) => {
       const group = h('div', { class: 'seg', role: 'radiogroup', 'aria-label': q.text },
         [['1', '😟 noch unsicher'], ['2', '😐 geht so'], ['3', '😃 sicher']].map(([v, l]) => h('button', {
@@ -149,8 +149,8 @@ function selfAssess(app, scores) {
     note,
     h('button', {
       class: 'btn primary', onclick: () => {
-        if (!self.hoeren || !self.schreiben) { note.textContent = 'Wähle bei beiden Fragen eine Antwort.'; return; }
-        state.checkin = { date: dayStr(), scores, self: { hoeren: self.hoeren, schreiben: self.schreiben } };
+        if (!self[textArea.key] || !self.schreiben) { note.textContent = 'Wähle bei beiden Fragen eine Antwort.'; return; }
+        state.checkin = { date: dayStr(), scores, self: { [textArea.key]: self[textArea.key], schreiben: self.schreiben } };
         checkBadges();
         save();
         results(app, scores);

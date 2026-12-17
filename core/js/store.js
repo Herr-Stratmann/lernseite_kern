@@ -67,7 +67,7 @@ export function badgeConditions(state, cfg) {
   const solid = P.solidCount(state.vocab);
   const done = Object.values(state.writing).filter((w) => w.days?.length).length;
   const dom = (cfg.topicIds || []).filter((id) => cfg.topicLevel(id) === 3).length;
-  const listened = cfg.listenIds?.length && cfg.listenIds.every((t) => state.topics['hoeren:' + t]);
+  const listened = cfg.listenIds?.length && cfg.listenIds.every((t) => state.topics[(cfg.textKey || 'hoeren') + ':' + t]);
   return {
     'primer-paso': state.stats.correct >= 1,
     checkin: !!state.checkin?.self,
@@ -129,7 +129,7 @@ export async function decodeCodeRaw(code, siteId) {
 /**
  * @param {object} cfg
  *   siteId, storageKey (Pflicht, eindeutig je Seite), storage (getItem/setItem),
- *   vocab (Liste aus buildVocab), topicIds (Grammatikstationen für die Abzeichen), listenIds (Hörtexte, optional),
+ *   textKey ('hoeren' oder 'lesen', Standard hoeren), vocab (Liste aus buildVocab), topicIds (Grammatikstationen für die Abzeichen), listenIds (Hörtexte, optional),
  *   badges ([{id, icon, es, de}]), extraState (zusätzliche Felder, z. B. {probe: []}),
  *   location ({href}) für exportLink, now (Date-Fabrik, für Tests)
  */

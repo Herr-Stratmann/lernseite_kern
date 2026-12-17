@@ -1,4 +1,4 @@
-import { state, save, on, xpToday, DAILY_GOAL, currentStreak, checkBadges, feature } from './runtime.js';
+import { state, save, on, xpToday, DAILY_GOAL, currentStreak, checkBadges, feature, textArea, TEXT_AREAS } from './runtime.js';
 import { h, toast, ring } from './ui.js';
 import * as home from './views/home.js';
 import * as checkin from './views/checkin.js';
@@ -9,6 +9,7 @@ import * as progress from './views/progress.js';
 import * as saveView from './views/save.js';
 import * as practice from './views/practice.js';
 import * as hoeren from './views/hoeren.js';
+import * as lesen from './views/lesen.js';
 import * as schreiben from './views/schreiben.js';
 import * as errores from './views/errores.js';
 import * as probe from './views/probe.js';
@@ -28,6 +29,8 @@ const ROUTES_ALL = [
   [/^wortschatz-grammatik$/, areas.renderWG],
   [/^hoeren$/, hoeren.renderList, 'hoeren'],
   [/^hoeren\/([\w-]+)$/, hoeren.renderText, 'hoeren'],
+  [/^lesen$/, lesen.renderList, 'lesen'],
+  [/^lesen\/([\w-]+)$/, lesen.renderText, 'lesen'],
   [/^schreiben$/, schreiben.renderList, 'schreiben'],
   [/^schreiben\/([\w-]+)$/, schreiben.renderTask, 'schreiben'],
   [/^progreso$/, progress.render],
@@ -36,7 +39,7 @@ const ROUTES_ALL = [
   [/^guardar$/, saveView.render],
   [/^laden\/(.+)$/, saveView.renderLoad],
 ];
-const ROUTES = () => ROUTES_ALL.filter((r) => !r[2] || feature(r[2]));
+const ROUTES = () => ROUTES_ALL.filter((r) => !r[2] || (feature(r[2]) && (!(r[2] in TEXT_AREAS) || textArea.feature === r[2])));
 
 const app = document.getElementById('app');
 
@@ -57,7 +60,7 @@ function setActiveNav(path) {
   const top = path.split('/')[0];
   const map = {
     '': 'inicio', red: 'inicio', checkin: 'inicio', jetzt: 'inicio', probeklausur: 'inicio',
-    hoeren: 'hoeren', vocabulario: 'vocabulario', gramatica: 'gramatica', ejercicios: 'gramatica', errores: 'gramatica', 'wortschatz-grammatik': 'gramatica',
+    hoeren: 'hoeren', lesen: 'lesen', vocabulario: 'vocabulario', gramatica: 'gramatica', ejercicios: 'gramatica', errores: 'gramatica', 'wortschatz-grammatik': 'gramatica',
     schreiben: 'schreiben', progreso: 'progreso', guardar: 'progreso', laden: 'progreso',
   };
   document.querySelectorAll('.nav a').forEach((a) => {
