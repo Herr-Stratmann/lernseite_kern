@@ -12,11 +12,13 @@ function errorStrip() {
     h('span', { class: 'due-go' }, due ? 'Wiederholen' : 'Ansehen'));
 }
 
+const NUM_WORDS = ['0', '1', 'Zwei', 'Drei', 'Vier', 'Fünf', 'Sechs', 'Sieben', 'Acht', 'Neun', 'Zehn', 'Elf', 'Zwölf', 'Dreizehn', 'Vierzehn', 'Fünfzehn', 'Sechzehn'];
+
 export function renderList(app) {
   app.append(
     h('header', { class: 'page-head' },
       h('h1', {}, lineBadge('G', 'big'), 'Gramática'),
-      h('p', {}, 'Dreizehn Stationen. Jede hat eine kurze Erklärung und Übungen.'),
+      h('p', {}, `${NUM_WORDS[GRAMMAR.length] || GRAMMAR.length} Stationen. Jede hat eine kurze Erklärung und Übungen.`),
       legend()),
     errorStrip(),
     h('a', { class: 'mix-strip', href: '#/ejercicios/mezcla' }, h('b', {}, 'Mezcla'), h('span', {}, 'Gemischte Wiederholung: zehn Aufgaben aus verschiedenen Stationen'), h('span', { class: 'due-go' }, 'Starten')),
