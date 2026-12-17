@@ -25,6 +25,8 @@ html = index.read_text(encoding='utf-8')
 html = re.sub(r'\s*<script type="importmap">.*?</script>', '', html, flags=re.S)
 html = re.sub(r'\?v=[0-9a-f]+', '', html)
 old = re.search(r'name="app-date" content="([^"]*)', html)
+if 'name="app-version"' not in html:  # neue Seite ohne Stempel-Meta: vor dem Theme-Color einfügen
+    html = html.replace('<meta name="theme-color"', '<meta name="app-version" content="dev">\n  <meta name="theme-color"', 1)
 html = re.sub(r'(name="app-version" content=")[^"]*', r'\1dev', html)
 html = re.sub(r'\s*<meta name="app-(date|no)"[^>]*>', '', html)
 
