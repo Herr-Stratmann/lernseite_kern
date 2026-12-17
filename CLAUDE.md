@@ -51,6 +51,10 @@ Stand 17.12.2026, Schritte 1 bis 10 (Kern, Ansichten, Sprachpaket es, Template).
 - Hörtexte vor der Vertonung zeigen (ElevenLabs-Credits). Datenschutz im Schulkontext: keine echten Namen im LanguageTool-Text.
 - Commit-Texte deutsch, ein Satz: was und warum.
 
+## Zuständigkeit prüfen (vor jeder Änderung)
+
+Kern = Technik, Seite = Inhalt (Tabelle in `docs/ZUSTAENDIGKEIT.md`). Landet ein Vokabel-, Aufgaben- oder Texteintrag einer echten Seite im Kern, oder wünscht Florian eine Inhaltsänderung für EF oder WPS: **anhalten, sagen „das gehört ins EF-/WPS-Projekt (Repo …)“ und nachfragen.** `test/kern-rein.test.mjs` meldet Medien und Inhaltsdaten in `core/` und `langpacks/`. Fehler, die nur in einer Seite auftreten und aus ihren Daten stammen, gehören in die Seite.
+
 ## Struktur (Zielbild)
 
 `core/` (`js/` reine Module, `css/`, `fonts/`, `tools/`, `schema/`) · `langpacks/es/` und `langpacks/de/` (Sprachprofil, Zahlwörter, Satzprüfung als Fabrik, LanguageTool) · `test/` (Einheitentests, `fixtures/ef/` = eingefrorene EF-Daten als Testfall) · `template/` (Vorlage für neue Seiten) · `docs/` (ARCHITEKTUR, AUFGABENTYPEN, DATENFORMATE, SPRACHPAKET, QUALITAET-CHECKLISTE).
