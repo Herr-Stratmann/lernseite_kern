@@ -1,4 +1,6 @@
-// Sprachpaket Spanisch. Stand Schritt 2: Sprachprofil und Zahlwörter.
-// Satzprüfung und LanguageTool-Anbindung kommen in Schritt 7 dazu (siehe docs/SPRACHPAKET.md).
+// Sprachpaket Spanisch: Sprachprofil, Zahlwörter, Satzprüfung (braucht die Daten der Seite), LanguageTool (opt-in).
+import * as languagetool from './languagetool.js';
 export { profile } from './profile.js';
 export { numberWords } from './zahlen.js';
+export { createSatzcheck } from './satzcheck.js';
+export { languagetool };

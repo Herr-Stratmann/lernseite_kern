@@ -63,6 +63,12 @@ export function sectionStats(vocab, cards, sec, today = dayNum()) {
 export const dueCount = (cards, today = dayNum()) => Object.values(cards).filter((c) => isDueCard(c, today)).length;
 
 // ---------- Lernstufen ----------
+export const LEVELS = [
+  { es: 'nuevo', de: 'noch nicht geübt' },
+  { es: 'en camino', de: 'angefangen' },
+  { es: 'casi', de: 'einmal sicher – wiederhole an einem anderen Tag' },
+  { es: 'dominado', de: 'an zwei Tagen sicher' },
+];
 // 0 nicht geübt · 1 angefangen · 2 einmal sicher (≥ 5 Aufgaben, ≥ 80 % an einem Tag) · 3 dominado (an zwei Tagen sicher)
 export function topicLevelOf(topicEntry) {
   if (!topicEntry) return 0;
