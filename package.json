@@ -1,0 +1,13 @@
+{
+  "name": "lernseite-kern",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Gemeinsamer technischer Kern für statische Lernseiten (kein Build, keine Abhängigkeiten).",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "pruefen": "node core/tools/pruefen.mjs test/fixtures/ef/adapter.mjs"
+  },
+  "engines": { "node": ">=18" }
+}

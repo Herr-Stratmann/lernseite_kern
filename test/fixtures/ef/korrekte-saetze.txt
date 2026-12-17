@@ -1,0 +1,11 @@
+# Korrekte Sätze, die die Satzprüfung NICHT beanstanden darf (eine Zeile = ein Satz)
+Hay muchos turistas en la ciudad.
+Hay pocos deportistas en mi barrio.
+Hay muchos temas en el examen.
+Tenemos muchos programas de radio.
+Mi amiga quiere ir a la playa y yo prefiero ir al parque.
+Mi hermano y yo vamos al polideportivo.
+Mis padres y yo vivimos en un barrio tranquilo.
+Hoy tengo que ir al instituto.
+Puedo ir al cine con mis amigos.
+Vivo cerca del parque y mi amigo vive lejos del centro.
