@@ -6,7 +6,7 @@ Gemeinsamer technischer Kern für statische Lernseiten (Antwortprüfung, Fortsch
 
 ## Stand
 
-Schritte 1 und 2 der Migration sind erledigt: Struktur und die reinen Funktionen ohne DOM.
+Erledigt: Schritte 1 und 2 (Struktur, reine Funktionen ohne DOM) und 3 (Werkzeuge).
 
 | Modul | Aufgabe |
 | --- | --- |
@@ -15,6 +15,10 @@ Schritte 1 und 2 der Migration sind erledigt: Struktur und die reinen Funktionen
 | `core/js/tasks.js` | Auswertung aller Aufgabentypen (`evaluate`, `solve`), Lückentext, Satzbaukasten, Schreibaufgabe |
 | `core/js/vocab.js` | Vokabelliste mit stabilen IDs, Migration alter IDs |
 | `core/tools/pruefen.mjs` | Prüfskript (nutzt dieselben Module wie die Seiten) |
+| `core/js/update.js`, `version.js` | Update-Banner („Dein Lernstand bleibt erhalten“), Versionszeile |
+| `core/tools/stamp.py` | Versionsstempel: Hash, `version.json`, Import-Map mit `?v=`, Version X.Y.Z |
+| `core/tools/sync-core.mjs` | Kern-Version in eine Seite kopieren (`--tag`, `--from`, `--check`) |
+| `core/tools/build_audio.py` | Hörtexte aus Sprecherspuren zusammensetzen (ffmpeg) |
 | `langpacks/es`, `langpacks/de` | Sprachprofile (Artikel, Zeichenleiste, Zusätze) |
 
 ## Testen
@@ -28,6 +32,6 @@ Beides braucht nur Node ≥ 18. Exit-Code 1 bei Fehlern.
 
 ## Wie eine Seite den Kern nutzt
 
-Variante A: Die Seite hat ein Verzeichnis `core/` (Kopie einer getaggten Kern-Version) und holt es mit `tools/sync-core.mjs` (kommt in Schritt 3). Seiten ändern `core/` nicht von Hand. Siehe `docs/ARCHITEKTUR.md`.
+Variante A: Die Seite hat ein Verzeichnis `core/` (Kopie einer getaggten Kern-Version) und holt es mit `tools/sync-core.mjs` . Seiten ändern `core/` nicht von Hand. Siehe `docs/ARCHITEKTUR.md`.
 
 Regeln für die Arbeit am Kern: `CLAUDE.md`. Lizenz: MIT (Schriften: OFL).

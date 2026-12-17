@@ -14,7 +14,7 @@ Seite                              Kern (Kopie in core/)
 
 ## Wie der Kern in die Seiten kommt (Variante A)
 
-Die Seite hat `core/` als Kopie einer **getaggten** Kern-Version (`core/VERSION`). `tools/sync-core.mjs` (Schritt 3) holt die Version und ersetzt `core/` vollständig. Seiten ändern `core/` nicht von Hand, das Prüfskript meldet Abweichungen per Hash. Änderungen am Kern: im Kern-Repo, Tag, `sync-core` in jeder Seite.
+Die Seite hat `core/` als Kopie einer **getaggten** Kern-Version (`core/VERSION`). `core/tools/sync-core.mjs` holt die Version und ersetzt `core/` vollständig. Seiten ändern `core/` nicht von Hand, das Prüfskript meldet Abweichungen per Hash. Änderungen am Kern: im Kern-Repo, Tag, `sync-core` in jeder Seite.
 
 ## Reine Funktionen (Schritt 2)
 
@@ -35,4 +35,15 @@ Die Regeln aus `CLAUDE.md` („Fachliche Regeln“) sind in `progress.js` und `c
 
 ## Fahrplan
 
-Schritt 3 Werkzeuge (Stempel, Version, Update-Banner, Audio, sync-core) · 4 Store, Fehlerspeicher, Empfehlungen, Jetzt üben mit Schemaversion · 5 CSS-Tokens, Fokus-Modus · 6 Ansichten · 7 Sprachpaket `es` (Satzprüfung, LanguageTool) · 8 EF-Seite umstellen · 9 WPS umstellen · 10 Template.
+Schritt 3 (Werkzeuge) ist erledigt · 4 Store, Fehlerspeicher, Empfehlungen, Jetzt üben mit Schemaversion · 5 CSS-Tokens, Fokus-Modus · 6 Ansichten · 7 Sprachpaket `es` (Satzprüfung, LanguageTool) · 8 EF-Seite umstellen · 9 WPS umstellen · 10 Template.
+
+## Werkzeuge einer Seite
+
+```
+node core/tools/sync-core.mjs --tag=v0.2.0 --langs=es   # core/ ersetzen (Kopie + MANIFEST.json)
+node core/tools/sync-core.mjs --check                   # Hand-Änderungen an core/ melden (Exit 1)
+python3 core/tools/stamp.py                             # Stempel; per GitHub Action bei Push auf main
+python3 core/tools/build_audio.py <spuren> [text-id]    # Hörtexte (ffmpeg), Manifest tools/audio-manifest.json
+```
+
+`stamp.py` nimmt alle `*.js` unter `js/` und `core/` (ohne `core/tools`) und alle `*.css` unter `css/` und `core/css/` in Hash und Import-Map auf. Bei Merge-Konflikten in `index.html` oder `version.json` nie von Hand lösen, sondern `stamp.py` neu laufen lassen. Die Action liegt in `template/.github/workflows/stamp.yml` (Schritt 10).

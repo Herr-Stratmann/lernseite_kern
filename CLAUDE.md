@@ -26,7 +26,7 @@ Stand 17.12.2026, Schritte 1 und 2 (Struktur, reine Funktionen). Ausführliche B
 
 ## Versionen und Update
 
-- `core/tools/stamp.py` (kommt in Schritt 3; Hash, `version.json`, Import-Map mit `?v=`) läuft per GitHub Action bei Push auf `main`. Bei Merge-Konflikten in `index.html`/`version.json`: nie von Hand lösen, `python3 tools/stamp.py` neu laufen lassen.
+- `core/tools/stamp.py` (Hash, `version.json`, Import-Map mit `?v=`) läuft per GitHub Action bei Push auf `main`. Bei Merge-Konflikten in `index.html`/`version.json`: nie von Hand lösen, `python3 core/tools/stamp.py` neu laufen lassen.
 - Seitenversion X.Y.Z: Z automatisch, X.Y bewusst in `version-base.txt`. Kern-Version als SemVer-Tag im Kern-Repo, in `version.json` unter `core`.
 - Update-Banner (`update.js`): Prüfung beim Start, alle 10 Minuten, bei Sichtbarwerden und `pageshow`; Text „Dein Lernstand bleibt erhalten“.
 
