@@ -14,7 +14,7 @@ Seite                              Kern (Kopie in core/)
 
 ## Wie der Kern in die Seiten kommt (Variante A)
 
-Die Seite hat `core/` als Kopie einer **getaggten** Kern-Version (`core/VERSION`). `core/tools/sync-core.mjs` holt die Version und ersetzt `core/` vollständig. Seiten ändern `core/` nicht von Hand, das Prüfskript meldet Abweichungen per Hash. Änderungen am Kern: im Kern-Repo, Tag, `sync-core` in jeder Seite.
+Die Seite hat `core/` als Kopie einer **getaggten** Kern-Version (`core/VERSION`). `core/tools/sync-core.mjs` holt die Version und ersetzt `core/` vollständig. Seiten ändern `core/` nicht von Hand, das Prüfskript meldet Abweichungen per Hash. Änderungen am Kern: im Kern-Repo, Tag, `sync-core` in jeder Seite. Den Tag `v<version>` legt die Action `auto-tag` bei Push auf main automatisch an, sobald `package.json` eine neue Version hat; Version also vor dem Merge in `package.json` erhöhen.
 
 ## Reine Funktionen (Schritt 2)
 
@@ -44,6 +44,7 @@ Schritte 3 (Werkzeuge) und 4 (Store, Fehlerspeicher, Empfehlungen, Jetzt üben m
 
 ```
 node core/tools/sync-core.mjs --tag=v0.2.0 --langs=es   # core/ ersetzen (Kopie + MANIFEST.json)
+node core/tools/sync-core.mjs --branch=main --langs=es    # ohne Tag: Stand von main (Version aus package.json)
 node core/tools/sync-core.mjs --check                   # Hand-Änderungen an core/ melden (Exit 1)
 python3 core/tools/stamp.py                             # Stempel; per GitHub Action bei Push auf main
 python3 core/tools/build_audio.py <spuren> [text-id]    # Hörtexte (ffmpeg), Manifest tools/audio-manifest.json

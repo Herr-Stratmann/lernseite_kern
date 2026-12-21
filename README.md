@@ -20,7 +20,7 @@ Erledigt: Schritte 1 und 2 (Struktur, reine Funktionen), 3 (Werkzeuge) und 4 (St
 | `core/js/ui.js`, `quiz.js`, `lines.js` | DOM-Helfer, Fokus-Modus (Kopf, Aktionsleiste), Linien aus der Konfiguration |
 | `core/js/update.js`, `version.js` | Update-Banner („Dein Lernstand bleibt erhalten“), Versionszeile |
 | `core/tools/stamp.py` | Versionsstempel: Hash, `version.json`, Import-Map mit `?v=`, Version X.Y.Z |
-| `core/tools/sync-core.mjs` | Kern-Version in eine Seite kopieren (`--tag`, `--from`, `--check`) |
+| `core/tools/sync-core.mjs` | Kern-Version in eine Seite kopieren (`--tag`, `--branch`, `--from`, `--check`) |
 | `core/tools/build_audio.py` | Hörtexte aus Sprecherspuren zusammensetzen (ffmpeg) |
 | `langpacks/es`, `langpacks/de` | Sprachprofile (Artikel, Zeichenleiste, Zusätze) |
 
