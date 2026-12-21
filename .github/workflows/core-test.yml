@@ -1,14 +1,28 @@
 name: core-test
 on:
   push:
-    branches: ['**']
+    branches: [main]
   pull_request:
+    branches: [main]
+  workflow_dispatch:
+concurrency:
+  group: core-test-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
-      - run: npm test
-      - run: npm run pruefen
+      - name: Einheitentests
+        run: npm test
+      - name: Prüfskript (EF-Fixture)
+        run: npm run pruefen
+      - name: Playwright und Chromium (nur für den Browser-Rauchtest, nicht im Repo gespeichert)
+        run: |
+          npm install --no-save --no-package-lock playwright
+          npx playwright install --with-deps chromium
+      - name: Browser-Rauchtest
+        run: npm run browser
