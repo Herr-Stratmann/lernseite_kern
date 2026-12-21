@@ -1,0 +1,34 @@
+name: auto-tag
+# Legt bei Push auf main den Tag v<version> aus package.json an, wenn es ihn noch nicht gibt.
+# Läuft mit dem Standard-GITHUB_TOKEN (kein eigenes Secret nötig).
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: auto-tag
+  cancel-in-progress: false
+jobs:
+  tag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tag anlegen, falls Version neu
+        run: |
+          set -euo pipefail
+          VERSION=$(node -p "require('./package.json').version")
+          if ! echo "$VERSION" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$'; then
+            echo "::error::package.json version '$VERSION' ist kein SemVer (X.Y.Z)"; exit 1
+          fi
+          TAG="v$VERSION"
+          if git ls-remote --exit-code --tags origin "refs/tags/$TAG" >/dev/null 2>&1; then
+            echo "Tag $TAG existiert schon, nichts zu tun."; exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag -a "$TAG" -m "Kern $TAG" "$GITHUB_SHA"
+          git push origin "refs/tags/$TAG"
+          echo "Tag $TAG angelegt auf $GITHUB_SHA."
