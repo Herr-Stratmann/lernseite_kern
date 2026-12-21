@@ -33,6 +33,13 @@ test('Schreibweisen auf der Karte gelten immer', () => {
   const e = foreignAnswers({ fl: 'el amigo/la amiga' }, { profile: es }); assert.ok(e.includes('el amigo') && e.includes('la amiga'));
   const f = foreignAnswers({ fl: 'x', a: ['y'] }, { profile: es }); assert.ok(f.includes('y'));
 });
+test('Karten ohne Kurzform: Anzeigeform und Kurzformen werden akzeptiert (WPS)', () => {
+  const ok = (fl, input) => checkTyped(input, foreignAnswers({ fl }, { profile: es }), { needArticle: true, profile: es }).ok;
+  for (const i of ['nosotros,-as', 'nosotros, -as', 'nosotros']) assert.ok(ok('nosotros,-as', i), i);
+  for (const i of ['ser (irr.)', 'ser']) assert.ok(ok('ser (irr.)', i), i);
+  for (const i of ['hablar de algo/alguien', 'hablar de algo', 'hablar de alguien', 'hablar de']) assert.ok(ok('hablar de algo/alguien', i), i);
+  for (const i of ['el amigo/la amiga', 'el amigo', 'la amiga', 'amigo']) assert.ok(ok('el amigo/la amiga', i), i);
+});
 test('gleiche deutsche Vorgabe: alle Wörter gelten', () => {
   const v = [{ fl: 'bueno', de: 'gut' }, { fl: 'bien', de: 'gut' }, { fl: 'casa', de: 'Haus' }];
   assert.deepEqual(siblingsOf(v, v[0], de).map((x) => x.fl), ['bien']);

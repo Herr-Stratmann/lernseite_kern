@@ -92,6 +92,9 @@ export function foreignAnswers(v, { profile = NEUTRAL, siblings = [] } = {}) {
     }
     const m = e.fl.match(/^(\S+),\s*(\S+)\s+(.+)$/);
     if (m) set.add(`${m[1]} ${m[3]}`);
+    // „hablar de algo/alguien“: jede Wahl hinter dem gemeinsamen Anfang („hablar de alguien“)
+    const alt = e.fl.match(/^(.*\s)([^\s/]+(?:\/[^\s/]+)+)$/);
+    if (alt) for (const w of alt[2].split('/')) set.add(alt[1] + w);
     return set;
   };
   const set = base(v);
