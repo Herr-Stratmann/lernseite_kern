@@ -3,6 +3,7 @@
 //
 //   node core/tools/sync-core.mjs --tag=v0.2.0                (aus dem Kern-Repo auf GitHub)
 //   node core/tools/sync-core.mjs --from=../lernseite_kern    (aus einem lokalen Klon, z. B. zum Testen)
+//   node core/tools/sync-core.mjs --branch[=main]             (ohne Tag: Stand des Branchs, Version aus package.json)
 //   node core/tools/sync-core.mjs --check                     (nur prüfen: wurde core/ von Hand geändert?)
 //
 // Im Wurzelverzeichnis der Seite ausführen (oder --site=<ordner>). Ersetzt core/ vollständig:
@@ -63,14 +64,15 @@ function main() {
 
   let src, cleanup = null;
   if (opt.from) src = resolve(opt.from);
-  else if (opt.tag && opt.tag !== true) {
+  else if ((opt.tag && opt.tag !== true) || opt.branch) {
+    const ref = opt.branch ? `heads/${opt.branch === true ? 'main' : opt.branch}` : `tags/${opt.tag}`;
     const tmp = mkdtempSync(join(tmpdir(), 'kern-'));
     cleanup = tmp;
     const tgz = join(tmp, 'kern.tar.gz');
-    execFileSync('curl', ['-fsSL', '-o', tgz, `https://codeload.github.com/${REPO}/tar.gz/refs/tags/${opt.tag}`]);
+    execFileSync('curl', ['-fsSL', '-o', tgz, `https://codeload.github.com/${REPO}/tar.gz/refs/${ref}`]);
     execFileSync('tar', ['-xzf', tgz, '-C', tmp, '--strip-components=1']);
     src = tmp;
-  } else { console.error('Aufruf: --tag=<version> | --from=<ordner> | --check'); process.exit(2); }
+  } else { console.error('Aufruf: --tag=<version> | --branch[=main] | --from=<ordner> | --check'); process.exit(2); }
 
   try {
     const version = opt.tag && opt.tag !== true ? opt.tag.replace(/^v/, '') : JSON.parse(readFileSync(join(src, 'package.json'), 'utf8')).version;
@@ -83,7 +85,7 @@ function main() {
       cpSync(join(src, 'langpacks', l), join(target, 'langpacks', l), { recursive: true });
     }
     writeFileSync(join(target, 'VERSION'), version + '\n');
-    const mf = { core: version, source: opt.tag && opt.tag !== true ? `${REPO}@${opt.tag}` : 'lokal', files: manifestOf(target) };
+    const mf = { core: version, source: opt.branch ? `${REPO}@${opt.branch === true ? 'main' : opt.branch}` : opt.tag && opt.tag !== true ? `${REPO}@${opt.tag}` : 'lokal', files: manifestOf(target) };
     mkdirSync(target, { recursive: true });
     writeFileSync(join(target, 'MANIFEST.json'), JSON.stringify(mf, null, 1) + '\n');
     console.log(`core/ auf Kern ${version} gesetzt (${Object.keys(mf.files).length} Dateien).`);
